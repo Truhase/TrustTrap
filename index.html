@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRUST TRAP - Interactive Cybersecurity Experience</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="cyber-bg">
+      <div class="grid-lines"></div>
+      <div class="glow-orb orb-1"></div>
+      <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+      <!-- HEADER / BRANDING -->
+      <header class="app-header">
+        <div class="logo">
+          <span class="shield-icon">🛡️</span>
+          <span class="logo-text"
+            >TRUST<span class="highlight">TRAP</span></span
+          >
+        </div>
+        <div class="header-badge">SECURITY SIMULATOR v2.4</div>
+      </header>
+
+      <!-- SCREEN 1: HOME -->
+      <section id="home-screen" class="screen active">
+        <div class="hero-card">
+          <div class="badge-tag">CYBERSECURITY SIMULATION</div>
+          <h1 class="hero-title">Step Inside Real-World Scams.</h1>
+          <p class="hero-tagline">
+            "An interactive cybersecurity experience that trains people to
+            recognize social engineering and scams by putting them inside
+            realistic situations."
+          </p>
+          <div class="hero-features">
+            <div class="feature-item">
+              <span class="feature-icon">🔍</span>
+              <div>
+                <strong>Test Your Intuition</strong>
+                <p>
+                  Analyze realistic emails, SMS, alerts, and workplace
+                  scenarios.
+                </p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">⏱️</span>
+              <div>
+                <strong>25-Second Decision Window</strong>
+                <p>
+                  Think fast under pressure—just like in real life cyber
+                  attacks.
+                </p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🧠</span>
+              <div>
+                <strong>Learn Core Security Concepts</strong>
+                <p>
+                  Get immediate breakdown and forensic explanations for every
+                  case.
+                </p>
+              </div>
+            </div>
+          </div>
+          <button id="start-game-btn" class="btn btn-primary btn-glow">
+            <span>START SIMULATION</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: DIFFICULTY SELECTION -->
+      <section id="difficulty-screen" class="screen hidden">
+        <div class="section-header">
+          <h2>SELECT THREAT LEVEL</h2>
+          <p>
+            Choose your assessment difficulty. Scenarios will be dynamically
+            loaded.
+          </p>
+        </div>
+        <div class="difficulty-grid">
+          <div class="difficulty-card" data-difficulty="rookie">
+            <div class="diff-icon">🧩</div>
+            <h3>ROOKIE</h3>
+            <div class="diff-badge rookie-badge">Level 1</div>
+            <p>
+              Everyday scam situations designed for beginners. Teaches core
+              scam-awareness patterns and foundational cyber hygiene.
+            </p>
+            <button class="btn btn-select">Select Rookie</button>
+          </div>
+
+          <div class="difficulty-card" data-difficulty="detective">
+            <div class="diff-icon">🕵️</div>
+            <h3>DETECTIVE</h3>
+            <div class="diff-badge detective-badge">Level 2</div>
+            <p>
+              Requires analyzing context and multiple subtle details. Realistic
+              scenarios that make you think twice before deciding.
+            </p>
+            <button class="btn btn-select">Select Detective</button>
+          </div>
+
+          <div class="difficulty-card" data-difficulty="expert">
+            <div class="diff-icon">🏆</div>
+            <h3>EXPERT</h3>
+            <div class="diff-badge expert-badge">Level 3</div>
+            <p>
+              Zero obvious clues. Complex social engineering, mixed signals,
+              spoofing, and high-stakes corporate/personal dilemmas.
+            </p>
+            <button class="btn btn-select">Select Expert</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: QUIZ CASE -->
+      <section id="quiz-screen" class="screen hidden">
+        <!-- TOP BAR -->
+        <div class="quiz-bar">
+          <div class="progress-info">
+            <span class="diff-tag" id="current-diff-tag">ROOKIE</span>
+            <span class="case-counter"
+              >CASE <span id="case-num">1</span> /
+              <span id="total-cases">10</span></span
+            >
+          </div>
+          <div class="timer-container">
+            <span class="timer-label">TIME REMAINING</span>
+            <div class="timer-display"><span id="timer-count">20</span>s</div>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <!-- CASE CONTAINER -->
+        <div class="case-card" id="case-card">
+          <div class="case-header">
+            <span class="context-pill" id="context-header">EMAIL ALERT</span>
+            <span class="security-status" id="security-status-indicator"
+              >SECURE CHANNEL</span
+            >
+          </div>
+
+          <h3 class="case-title" id="case-title">
+            Suspicious Activity Detected
+          </h3>
+
+          <div class="scenario-box" id="scenario-box">
+            <!-- Scenario text rendered dynamically -->
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="action-buttons" id="action-buttons">
+            <button id="btn-safe" class="btn btn-decision btn-safe">
+              <span class="icon">🟢</span>
+              <span class="text">SAFE</span>
+            </button>
+            <button id="btn-scam" class="btn btn-decision btn-scam">
+              <span class="icon">🔴</span>
+              <span class="text">SCAM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- EXPLANATION / FEEDBACK PANEL (Hidden initially per case) -->
+        <div id="feedback-panel" class="feedback-panel hidden">
+          <div class="feedback-header" id="feedback-header">
+            <div class="feedback-badge" id="feedback-badge">CORRECT</div>
+            <div class="verdict-title" id="verdict-title">VERDICT: SCAM</div>
+          </div>
+
+          <div class="feedback-body">
+            <div class="concept-chip">
+              <span class="chip-title">KEY CONCEPT:</span>
+              <span id="concept-text">Domain Spoofing</span>
+            </div>
+
+            <p class="explanation-text" id="explanation-text">
+              Explanation details go here...
+            </p>
+          </div>
+
+          <button id="next-case-btn" class="btn btn-primary btn-glow">
+            <span>NEXT CASE</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: FINAL RESULTS -->
+      <section id="results-screen" class="screen hidden">
+        <div class="results-card">
+          <div class="results-badge" id="result-diff-badge">
+            ROOKIE ASSESSMENT COMPLETE
+          </div>
+          <h1 class="results-title">SIMULATION REPORT</h1>
+
+          <div class="score-main">
+            <div class="score-circle">
+              <span class="accuracy-val" id="final-accuracy">0%</span>
+              <span class="accuracy-label">ACCURACY</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-num" id="stat-score">0 / 10</span>
+              <span class="stat-label">Correct Answers</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="stat-wrong">0</span>
+              <span class="stat-label">Incorrect Answers</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="stat-timeouts">0</span>
+              <span class="stat-label">Time-outs</span>
+            </div>
+          </div>
+
+          <div class="performance-eval">
+            <h3 id="perf-title">🏆 YOU'RE A PRO AT THIS LEVEL!</h3>
+            <p id="perf-desc">
+              Outstanding vigilance! You spotted critical social engineering
+              nuances and verified context effectively.
+            </p>
+          </div>
+
+          <div class="results-actions">
+            <button id="restart-btn" class="btn btn-primary btn-glow">
+              <span>PLAY AGAIN</span>
+              <span class="arrow">↺</span>
+            </button>
+            <button id="change-diff-btn" class="btn btn-secondary">
+              <span>CHANGE DIFFICULTY</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
